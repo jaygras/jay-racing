@@ -1,0 +1,10 @@
+# Editor
+.vscode/
+
+# Duplicate / build artefacts
+One Car.png
+make_icon.py
+
+# OS
+Thumbs.db
+.DS_Store

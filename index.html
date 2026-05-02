@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Race Cars</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MENU SCREEN -->
+  <div id="menu-screen" class="screen active">
+    <h1>🏁 RACE CARS</h1>
+    <p class="subtitle">Choose your car and race to the finish!</p>
+    <div id="car-select-grid"></div>
+    <div id="selected-label">Selected: <span id="selected-name">Car 1</span></div>
+    <div class="menu-options">
+      <label>Laps:
+        <select id="lap-count">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <label>Difficulty:
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+    </div>
+    <button id="start-btn" class="btn-primary">START RACE</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div id="hud">
+      <div id="hud-left">
+        <div>LAP <span id="hud-lap">1</span> / <span id="hud-total-laps">5</span></div>
+        <div>POS <span id="hud-pos">1</span> / <span id="hud-total-cars">8</span></div>
+      </div>
+      <div id="hud-center">
+        <div id="speedometer">0 <span>km/h</span></div>
+      </div>
+      <div id="hud-right">
+        <div>TIME <span id="hud-time">0:00</span></div>
+        <div id="hud-msg"></div>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <div id="controls-hint">
+      ↑ Accelerate &nbsp; ↓ Brake &nbsp; ← → Steer &nbsp; ESC Pause
+    </div>
+  </div>
+
+  <!-- PAUSE SCREEN -->
+  <div id="pause-screen" class="screen overlay">
+    <div class="modal">
+      <h2>PAUSED</h2>
+      <button class="btn-primary" id="resume-btn">Resume</button>
+      <button class="btn-secondary" id="pause-menu-btn">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- FINISH SCREEN -->
+  <div id="finish-screen" class="screen overlay">
+    <div class="modal">
+      <h2 id="finish-title">RACE OVER</h2>
+      <div id="finish-stats"></div>
+      <button class="btn-primary" id="play-again-btn">Play Again</button>
+      <button class="btn-secondary" id="finish-menu-btn">Main Menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
